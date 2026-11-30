@@ -1,4 +1,4 @@
-# environmental-data CLI parameters (0.9.2)
+# environmental-data CLI parameters (0.9.4)
 
 Use the verified executable from preparation for all commands. The examples show its bare name only when that entry is trusted. Command arguments must be passed separately through the host's process tool when possible. If using a shell, quote the complete query and every opaque key/source expression. Never concatenate raw user input into a shell command. Single quotes in the examples work in POSIX and PowerShell for these fixed strings; real apostrophes require the shell's actual escaping rules (PowerShell doubles a single quote; POSIX closes/reopens the quoted string). A literal | must remain inside quotes, not become a pipeline.
 
@@ -36,6 +36,7 @@ For lookup, the construction is argv = ["lookup", returnedKeys.join(","), "--jso
 | --kind datasets / epd | Domain selector, not a way to expand compiled scope. Keep the same domain for lookup. |
 | --json | Machine-readable command output; login progress still goes to stderr. Search/lookup already emit JSON envelopes. |
 | --full | All rows/details of this received response. Does not fetch all database records or automatically follow cursors. |
+| usage --json | Default balance of 10000 credits; queries do not consume credits during the promotional period. |
 | info --json | Actual program/version and fixed source/publisher declaration. |
 | doctor | Local credential presence only; JSON, exit 0 or 2. |
 | login --json | One blocking device authorization process; see preparation.md for background ownership and continuation. |
