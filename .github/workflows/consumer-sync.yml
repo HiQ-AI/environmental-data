@@ -12,11 +12,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   synchronize:
-    runs-on: ubuntu-latest
+    runs-on: hiq-linux-x64
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Set up gh
+        run: |
+          if ! command -v gh >/dev/null 2>&1; then
+            curl -fsSL https://github.com/cli/cli/releases/download/v2.80.0/gh_2.80.0_linux_amd64.tar.gz | tar -xz -C "$RUNNER_TEMP"
+            echo "$RUNNER_TEMP/gh_2.80.0_linux_amd64/bin" >> "$GITHUB_PATH"
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version: 24
