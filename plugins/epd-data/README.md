@@ -1,7 +1,21 @@
 # EPD声明查询
 
-Use the bundled [EPD Data Querying](skills/epd-query/SKILL.md) skill for requirement clarification, candidate discovery, matching and authorized detail retrieval.
+Find published environmental product declarations and inspect their declared units and boundaries.
 
-Program: `epd-data`, version 0.9.4. Business commands: `search` and `lookup`. Compiled source/publisher limits and server entitlements remain authoritative. Plugin installation does not install a binary or grant credentials.
+## Install 0.9.6
 
-See the repository installation and migration notes before upgrading. Never overwrite an unrelated same-name command. Windows installer acceptance is reported separately from native executable checks.
+```sh
+curl -fsSL https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/install.sh | sh
+```
+
+[Windows installer](https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/install.ps1) · [Checksums and platform archives](skills/epd-query/references/installation.json)
+
+## First query
+
+Search is public. Run `epd-data login` before an authenticated lookup.
+
+```sh
+epd-data search 'concrete' --limit 3 --json
+```
+
+Use the exact returned key for lookup. See [command options](skills/epd-query/references/cli.md), [login and troubleshooting](skills/epd-query/references/preparation.md) and [EPD Data Querying](skills/epd-query/SKILL.md).

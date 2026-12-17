@@ -1,4 +1,4 @@
-# environmental-data CLI parameters (0.9.4)
+# environmental-data CLI parameters (0.9.6)
 
 Use the verified executable from preparation for all commands. The examples show its bare name only when that entry is trusted. Command arguments must be passed separately through the host's process tool when possible. If using a shell, quote the complete query and every opaque key/source expression. Never concatenate raw user input into a shell command. Single quotes in the examples work in POSIX and PowerShell for these fixed strings; real apostrophes require the shell's actual escaping rules (PowerShell doubles a single quote; POSIX closes/reopens the quoted string). A literal | must remain inside quotes, not become a pipeline.
 
@@ -38,9 +38,9 @@ For lookup, the construction is argv = ["lookup", returnedKeys.join(","), "--jso
 | --full | All rows/details of this received response. Does not fetch all database records or automatically follow cursors. |
 | usage --json | Default balance of 10000 credits; queries do not consume credits during the promotional period. |
 | info --json | Actual program/version and fixed source/publisher declaration. |
-| doctor | Local credential presence only; JSON, exit 0 or 2. |
+| doctor | Live device identity and delegation; same as whoami --json. |
 | login --json | One blocking device authorization process; see preparation.md for background ownership and continuation. |
-| logout --json | Deletes this product's stored local credential; not needed for routine login or denied numerical access. |
+| logout --json | Revokes this device grant and removes the local credential. |
 
 ## Background dataset search
 
@@ -73,7 +73,7 @@ environmental-data search 'Find construction solid timber, C24 strength class, t
 
 ## Numerical reads
 
-lci, lcia, methods and trace require this product's login; QUERYING_LCA_DATASETS_API_KEY cannot run them, so unset it and use login. lookup also works with an API key: its headlineGwp follows that key's own entitlements and API quota. For signed-in users, free databases return values for every signed-in user. Commercial values additionally require that an administrator enabled Environmental Data CLI for the account and remain limited to the user's database entitlements; otherwise rows are restricted with reason GRANT_REQUIRED. The grant is issued at login, so after an administrator enables the account the user must run login once more. Each command first verifies the dataset is in this program's scope and echoes dataset identity and webUrl.
+lci, lcia, methods and trace require this product's login; QUERYING_LCA_DATASETS_API_KEY cannot run them, so unset it and use login. lookup also works with an API key: its headlineGwp follows that key's own entitlements and API quota. For signed-in users, free databases return values for every signed-in user. Commercial values additionally require that an administrator enabled Environmental Data CLI for the account and remain limited to the user's database entitlements; otherwise rows are restricted with reason GRANT_REQUIRED. The CLI requests the commercial grant on demand. Each command first verifies the dataset is in this program's scope and echoes dataset identity and webUrl.
 
 | Command | Behavior |
 | --- | --- |
