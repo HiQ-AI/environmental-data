@@ -1,7 +1,21 @@
 # Environmental Data
 
-Use the bundled [Environmental Data Querying](skills/environmental-data-query/SKILL.md) skill for requirement clarification, candidate discovery, matching and authorized detail retrieval.
+Search LCA background databases and compare candidates by location, technology and system model.
 
-Program: `environmental-data`, version 0.9.4. Business commands: `search`, `lookup`, `lci`, `lcia`, `methods` and `trace`. Compiled source/publisher limits and server entitlements remain authoritative. Plugin installation does not install a binary or grant credentials.
+## Install 0.9.6
 
-See the repository installation and migration notes before upgrading. Never overwrite an unrelated same-name command. Windows installer acceptance is reported separately from native executable checks.
+```sh
+curl -fsSL https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/install.sh | sh
+```
+
+[Windows installer](https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/install.ps1) · [Checksums and platform archives](skills/environmental-data-query/references/installation.json)
+
+## First query
+
+Run `environmental-data login`, confirm the device and organization in your browser, then check `environmental-data whoami --json`.
+
+```sh
+environmental-data search 'electricity' --limit 3 --json
+```
+
+Use the exact returned key for lookup. See [command options](skills/environmental-data-query/references/cli.md), [login and troubleshooting](skills/environmental-data-query/references/preparation.md) and [Environmental Data Querying](skills/environmental-data-query/SKILL.md).
