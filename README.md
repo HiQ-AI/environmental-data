@@ -6,6 +6,13 @@ Search life cycle assessment (LCA) background datasets and published environment
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/HiQ-AI/environmental-data/actions/workflows/validate.yml/badge.svg)](https://github.com/HiQ-AI/environmental-data/actions/workflows/validate.yml)
 
+## When to Use
+
+- **Grounded carbon footprint, LCA, and CBAM / EPD work.** Give AI agents and analysts verifiable LCI, LCIA, and GWP100 factors tied to database version, system model, geography, and source URL — not hallucinated numbers.
+- **Comparing candidates and tracing suppliers.** Inspect reference products, units, geographies, and upstream supply processes before picking a background factor.
+
+**Environmental Data vs Tinker:** use Environmental Data for read-only background dataset and published EPD lookup; use [Tinker](https://github.com/HiQ-AI/tinker) when authoring, validating, and submitting your own drafts in HiQ Editor.
+
 ## Highlights
 
 - Filter datasets by source, version, system model and location.
