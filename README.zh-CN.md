@@ -6,6 +6,13 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/HiQ-AI/environmental-data/actions/workflows/validate.yml/badge.svg)](https://github.com/HiQ-AI/environmental-data/actions/workflows/validate.yml)
 
+## 适用场景
+
+- **可核验的碳足迹、LCA 与 CBAM / EPD 工作。** 为 AI Agent 和分析人员提供带数据库版本、系统模型、地区和原始链接的 LCI、LCIA 与 GWP100 因子，避免模型臆造数值。
+- **对比候选过程与追溯上游。** 在选定背景因子前，核对参考产品、单位、地区与上游供应过程。
+
+**Environmental Data 和 Tinker 怎么选：** 只读检索背景库与已发布 EPD 用 Environmental Data；要在 HiQ Editor 里创建、校验并提交草稿用 [Tinker](https://github.com/HiQ-AI/tinker)。
+
 ## 主要功能
 
 - 按数据源、版本、系统模型和地区筛选数据集。
