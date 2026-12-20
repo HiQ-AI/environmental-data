@@ -1,26 +1,31 @@
 # Environmental Data
 
-Let agents query LCA background databases and published EPDs directly: find
-datasets, read details and GWP100, and pull inventories (LCI) and impact results
-(LCIA). Every result carries its source, version, system model, unit and a web
-link for human review.
+Search life cycle assessment (LCA) background datasets and published environmental product declarations (EPDs) with links back to the source.
 
-## Install
+[简体中文](README.zh-CN.md)
 
-In Claude Code:
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![CI](https://github.com/HiQ-AI/environmental-data/actions/workflows/validate.yml/badge.svg)](https://github.com/HiQ-AI/environmental-data/actions/workflows/validate.yml)
+
+## Highlights
+
+- Filter datasets by source, version, system model and location.
+- Retrieve inventories (LCI), impact results (LCIA) and GWP100 where authorized.
+- Trace suppliers and check the reference product, unit and geography before comparing results.
+
+## Quick Start
+
+Published EPDs are public. Background data requires a HiQ account. In Claude Code, add the marketplace and install the database plugin:
 
 ```text
 /plugin marketplace add HiQ-AI/environmental-data
 /plugin install environmental-data@environmental-data
 ```
 
-For published EPDs, install `epd-data@environmental-data` instead. Then ask in
-plain language, e.g. "find the GWP of low-voltage electricity on the East China
-grid and list its inventory". The agent installs the pinned CLI and walks you
-through a browser login. Codex CLI can use the same marketplace; see
-[installation](docs/INSTALLATION.md).
+For declarations, install `epd-data@environmental-data` instead. The agent installs the pinned CLI and guides you through browser login when required. See [installation for Claude Code and Codex](docs/INSTALLATION.md).
 
-## Plugins
+## Use with AI Agents
+
+Try: “Find low-voltage electricity for the East China grid. Report GWP100 per kWh with the database version, system model and source link.” Follow the [aluminium example](docs/primary-aluminium-china.md) or explore the [source inventory](plugins/environmental-data/SOURCES.md).
 
 <!-- catalog:start -->
 | Plugin | Description |
@@ -29,62 +34,24 @@ through a browser login. Codex CLI can use the same marketplace; see
 | [EPD声明查询](plugins/epd-data/README.md) | Find and match Published EPD Data data to user requirements, compare applicability and retrieve authorized details while preserving provenance and access limits. |
 <!-- catalog:end -->
 
-The database plugin ships the `environmental-data-query` skill and three roles:
-`data-searcher`, `data-matcher` and `data-reviewer`. The EPD plugin ships
-`epd-query`.
+## HiQ Tool Suite
 
-## Commands
+Standalone tools linked by the [Command Contract v1](https://github.com/HiQ-AI/cortex-cli/blob/main/command-contract-v1.md). Each tool can be installed and used independently.
 
-| Command | What it returns |
-| --- | --- |
-| `search` | Candidate datasets; filter by `--sources source[:version]`, `--model`, `--location` |
-| `lookup` | Dataset details: description, boundaries, GWP100, access decision, web link |
-| `lci` | Cumulative inventory (elementary flows) of one dataset |
-| `lcia` | Impact results; several datasets at once, one method, or process contributions |
-| `methods` | LCIA methods and indicators of a source, for choosing `lcia --method` |
-| `trace` | One layer of supply structure: up to three suppliers or consumers, each with its own key |
+| Tool | Role | Account |
+| --- | --- | --- |
+| [Fixer](https://github.com/HiQ-AI/fixer) | Shared task ledger and handoffs for people and AI agents | Self-hosted |
+| [Merc](https://github.com/HiQ-AI/merc) | Local multi-worker CLI session pool and message board | Local only |
+| [Comms](https://github.com/HiQ-AI/comms) | Resident IM watcher daemon and CLI for AI agents | Local only (`dws`) |
+| [Handler](https://github.com/HiQ-AI/handler) | Read-only database query, temp grants and change approvals | Self-hosted |
+| [Cortex CLI](https://github.com/HiQ-AI/cortex-cli) | Manifest-driven installer, upgrader and identity doctor | Local only |
+| [Tinker](https://github.com/HiQ-AI/tinker) | LCA dataset editor CLI and stdio MCP client | HiQ Editor account |
+| **[Environmental Data](https://github.com/HiQ-AI/environmental-data)** | Traceable LCA background data and published EPD search CLI | HiQ account (EPDs public) |
 
-`epd-data` provides `search` and `lookup` for declarations. Eighteen background
-databases are covered, including HiQLCD, CALCD, ecoinvent, Carbon Minds,
-Agri-footprint, EF, USLCI, ELCD and worldsteel; see the
-[source inventory](plugins/environmental-data/SOURCES.md) and the live
-[source directory](https://x.hiqlcd.com/api/relic/sources).
+Full overview and architecture: [github.com/HiQ-AI](https://github.com/HiQ-AI)
 
-Example (HiQLCD 1.5.0, low-voltage electricity, East China grid): search to LCIA
-in about 3 seconds, GWP100 0.7314 kg CO2-eq/kWh, consistent across `lookup`,
-`lcia` and process contributions.
+## Security & License
 
-## Access
+Queries are read-only. Installing a plugin grants no credentials or data license. Commercial values require administrator enablement, a new login and a license for the database. `GRANT_REQUIRED` indicates restricted access, not a missing or zero value.
 
-- Every signed-in user gets values from free databases.
-- Commercial values require an administrator to enable the account for
-  Environmental Data CLI, then one more `login`. Values stay limited to the
-  databases the account has licensed; restricted rows say `GRANT_REQUIRED`.
-- Installing a plugin grants no credential or database license.
-
-## Reading results
-
-Each result keeps source, version, model, reference product and unit, geography
-and a `webUrl` such as
-`https://www.hiqlcd.com/dataset/HiQLCD/1.5.0/CUT_OFF/<id>/<name>?dataset_ref=<key>`.
-Open it to check the same dataset on the website. Missing, restricted and
-unavailable are different outcomes; do not rank values whose methods, models or
-boundaries differ. Queries never import records, edit models or purchase access.
-See [capabilities](docs/CAPABILITIES.md) and the [primary aluminium production in China example](docs/primary-aluminium-china.md).
-
-## Distribution
-
-The [sealed projection](cli-release.json) pins every CLI archive and installer
-for macOS arm64/x64, Linux arm64/x64 and Windows x64. This repository holds
-public metadata and instructions only, not CLI source, binaries, database
-content or credentials. See [distribution](docs/DISTRIBUTION.md),
-[compatibility](docs/COMPATIBILITY.md) and
-[consumer synchronization](docs/CONSUMER_SYNC.md).
-
-## Contributing and support
-
-See [catalog maintenance](CONTRIBUTING.md). Report problems in
-[GitHub Issues](https://github.com/HiQ-AI/environmental-data/issues) with
-platform, plugin/CLI version and a redacted error. Repository-authored content
-is MIT licensed; software, databases and services keep their own terms. See
-[LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+This repository contains [distribution metadata](docs/DISTRIBUTION.md) and instructions, not credentials, databases or CLI binaries. [MIT](LICENSE) covers repository-authored content. Software, data and services retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md).
