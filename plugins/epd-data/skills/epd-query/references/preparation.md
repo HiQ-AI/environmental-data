@@ -1,6 +1,6 @@
 # Prepare epd-data and continue the query
 
-Expected CLI: epd-data 0.9.6. This package's installation.json pins the exact archive, installer and SHA256 for each platform. Native plugin installation installs instructions, not necessarily a binary.
+Expected CLI: epd-data 0.9.7. This package's installation.json pins the exact archive, installer and SHA256 for each platform. Native plugin installation installs instructions, not necessarily a binary.
 
 1. Discover the command with command -v epd-data (POSIX) or Get-Command epd-data (PowerShell). Also consider the normal per-user entry: $HOME/.local/bin/epd-data or $env:LOCALAPPDATA/Programs/EnvironmentalData/bin/epd-data.exe.
 2. Before executing an existing entry, establish ownership from the managed versioned manifest, binary SHA256 and source/publisher scope. Never execute an unknown same-name program to identify it. Preserve unrelated entries; use independent install/bin directories and the verified absolute path when ownership is unknown.
