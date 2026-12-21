@@ -2,13 +2,13 @@
 
 Find published environmental product declarations and inspect their declared units and boundaries.
 
-## Install 0.9.6
+## Install 0.9.7
 
 ```sh
-curl -fsSL https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/install.sh | sh
+curl -fsSL https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/epd-data/install.sh | sh
 ```
 
-[Windows installer](https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/install.ps1) · [Checksums and platform archives](skills/epd-query/references/installation.json)
+[Windows installer](https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/epd-data/install.ps1) · [Checksums and platform archives](skills/epd-query/references/installation.json)
 
 ## First query
 

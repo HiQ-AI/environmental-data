@@ -2,13 +2,13 @@
 
 Search LCA background databases and compare candidates by location, technology and system model.
 
-## Install 0.9.6
+## Install 0.9.7
 
 ```sh
-curl -fsSL https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/install.sh | sh
+curl -fsSL https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/environmental-data/install.sh | sh
 ```
 
-[Windows installer](https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/install.ps1) · [Checksums and platform archives](skills/environmental-data-query/references/installation.json)
+[Windows installer](https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/environmental-data/install.ps1) · [Checksums and platform archives](skills/environmental-data-query/references/installation.json)
 
 ## First query
 

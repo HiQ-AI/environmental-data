@@ -16,7 +16,7 @@
       "name": "Environmental Data",
       "description": "环境数据查询，按需求比较适用性并获取获准详情；保留来源范围、证据与访问限制。",
       "description_en": "Find and match Environmental Data data to user requirements, compare applicability and retrieve authorized details while preserving provenance and access limits.",
-      "version": "0.20261217.213442",
+      "version": "0.20261221.110947",
       "author": "HiQ",
       "category": "environmental-data",
       "tags": [
@@ -28,8 +28,8 @@
         "environmental-data"
       ],
       "path": "plugins/environmental-data",
-      "requirements": "独立 CLI environmental-data 0.9.6；按固定摘要安装并核实程序范围，安装不授予数据权限。",
-      "requirements_en": "Independent environmental-data 0.9.6; install with pinned hashes and verify scope. Installation grants no data entitlement.",
+      "requirements": "独立 CLI environmental-data 0.9.7；按固定摘要安装并核实程序范围，安装不授予数据权限。",
+      "requirements_en": "Independent environmental-data 0.9.7; install with pinned hashes and verify scope. Installation grants no data entitlement.",
       "components": {
         "skills": [
           {
@@ -53,28 +53,28 @@
         ],
         "cli": {
           "name": "environmental-data",
-          "version": "0.9.6",
+          "version": "0.9.7",
           "executable": "bin/environmental-data",
           "releases": {
             "darwin-arm64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/environmental-data-darwin-arm64.tar.gz",
-              "sha256": "a9c167995fd9dbaf798c6e80c22c894fc11542113f361576b048b36037b156a8"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/environmental-data/environmental-data-darwin-arm64.tar.gz",
+              "sha256": "28b180cf57f90ae56b727733e619ab7d55924eb74975dbcc587ef87d3d940c58"
             },
             "darwin-x64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/environmental-data-darwin-x64.tar.gz",
-              "sha256": "5273a9bd8a02057237075c9438b866d7b73292e3b26ec7879db6ee0da338d835"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/environmental-data/environmental-data-darwin-x64.tar.gz",
+              "sha256": "1152f69674461c575bcff2526e42c7299c7806c209c63a7e648199957536691f"
             },
             "linux-arm64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/environmental-data-linux-arm64.tar.gz",
-              "sha256": "1458b91ba8b39515b0e628a6f6e22b3a33bb2382933bdae68b90dc65427f64e6"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/environmental-data/environmental-data-linux-arm64.tar.gz",
+              "sha256": "f1d7488d2604f46d6c211380f758477d1a9eeaddedb42bcc0c335cce33227459"
             },
             "linux-x64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/environmental-data-linux-x64.tar.gz",
-              "sha256": "8b1f6f5b574eaad129845286883f855b59ddd9830ec1a33e25d60d36857c8a25"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/environmental-data/environmental-data-linux-x64.tar.gz",
+              "sha256": "6b8042010e33e5bf95d6032e116f315f84fc29f77243f4ae893ca6d2c15e2cc7"
             },
             "win32-x64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/environmental-data/environmental-data-win32-x64.tar.gz",
-              "sha256": "fd20fd6e4390f9a8ae644bea662202edc2816be5c976cc92891515a886148a4e"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/environmental-data/environmental-data-win32-x64.tar.gz",
+              "sha256": "2319d6819eb0437b4d50b864129941bf87e9cc59eb259a0a9d5aaca70716c473"
             }
           }
         }
@@ -88,7 +88,7 @@
       "name": "EPD声明查询",
       "description": "EPD声明查询，按需求比较适用性并获取获准详情；保留来源范围、证据与访问限制。",
       "description_en": "Find and match Published EPD Data data to user requirements, compare applicability and retrieve authorized details while preserving provenance and access limits.",
-      "version": "0.20261217.213442",
+      "version": "0.20261221.110947",
       "author": "HiQ",
       "category": "environmental-data",
       "tags": [
@@ -98,8 +98,8 @@
         "epd-data"
       ],
       "path": "plugins/epd-data",
-      "requirements": "独立 CLI epd-data 0.9.6；按固定摘要安装并核实程序范围，安装不授予数据权限。",
-      "requirements_en": "Independent epd-data 0.9.6; install with pinned hashes and verify scope. Installation grants no data entitlement.",
+      "requirements": "独立 CLI epd-data 0.9.7；按固定摘要安装并核实程序范围，安装不授予数据权限。",
+      "requirements_en": "Independent epd-data 0.9.7; install with pinned hashes and verify scope. Installation grants no data entitlement.",
       "components": {
         "skills": [
           {
@@ -110,28 +110,28 @@
         "agents": [],
         "cli": {
           "name": "epd-data",
-          "version": "0.9.6",
+          "version": "0.9.7",
           "executable": "bin/epd-data",
           "releases": {
             "darwin-arm64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/epd-data-darwin-arm64.tar.gz",
-              "sha256": "a83776416a2021d5ac6c0d30674b4c506db3f34dc2e6867ae9d1eb4be4d56885"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/epd-data/epd-data-darwin-arm64.tar.gz",
+              "sha256": "347a74dde01d22d3b90602eac0a7aa678b3fab7ada1510ac356e441943f6fb1f"
             },
             "darwin-x64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/epd-data-darwin-x64.tar.gz",
-              "sha256": "5380f7a950c32654b5c6c50efc494cec74e5bf919ac0d01bf241368c39b0b930"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/epd-data/epd-data-darwin-x64.tar.gz",
+              "sha256": "29dc7fcf621cb3ae67a79f5e572401daa4ab4e1ef6ce26871eed46721606d2cf"
             },
             "linux-arm64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/epd-data-linux-arm64.tar.gz",
-              "sha256": "e5cdd2139400d9272c938c7478c18977ca749d1d11ea622dea4fdd90f3596d16"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/epd-data/epd-data-linux-arm64.tar.gz",
+              "sha256": "e19fe10e72e0d05ecbfc236de75b27b9b6a1c4e4059dc54424f4986d8a86c45b"
             },
             "linux-x64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/epd-data-linux-x64.tar.gz",
-              "sha256": "20f015162ee2bec0f5826ca28ec916d5b3c07854ca8a36c4d6a0c900a50b8a30"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/epd-data/epd-data-linux-x64.tar.gz",
+              "sha256": "01ca4440a15639f9183b0510db49afe5ce2404375945ae4e8c0c2a2b7c284da7"
             },
             "win32-x64": {
-              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.6/epd-data/epd-data-win32-x64.tar.gz",
-              "sha256": "66060d802184f3d95732333194835d21ba8447024ae18aa0501e8a84654d64dc"
+              "url": "https://download.hiq.earth/cli/environmental-data/releases/v0.9.7/epd-data/epd-data-win32-x64.tar.gz",
+              "sha256": "5f9a8998d6eb42ed2c4c73bc26d122c218d1df790be6118e2bdef24e1e344099"
             }
           }
         }
