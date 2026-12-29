@@ -1,4 +1,4 @@
-# environmental-data CLI parameters (0.9.7)
+# environmental-data CLI parameters (0.9.8)
 
 Use the verified executable from preparation for all commands. The examples show its bare name only when that entry is trusted. Command arguments must be passed separately through the host's process tool when possible. If using a shell, quote the complete query and every opaque key/source expression. Never concatenate raw user input into a shell command. Single quotes in the examples work in POSIX and PowerShell for these fixed strings; real apostrophes require the shell's actual escaping rules (PowerShell doubles a single quote; POSIX closes/reopens the quoted string). A literal | must remain inside quotes, not become a pipeline.
 
@@ -14,7 +14,7 @@ Use the verified executable from preparation for all commands. The examples show
 Construct arguments as structured values before execution. The executable path is separate from its argv array; quotation marks belong to shell syntax, not to values passed directly in argv.
 
 - Query: pass the complete natural-language request as the single positional argument after search. Do not use --query, split a sentence into several arguments, URL-encode it or pre-escape it for HTTP; the CLI handles transport encoding.
-- Lookup: collect exact key values from actual search results and join them with a comma into one positional argument after lookup. The CLI trims surrounding whitespace, removes empty entries and deduplicates; the resulting list must contain 1..200 keys. Keep each opaque key unchanged: do not decode, rebuild, case-normalize or apply source-coordinate formatting to it.
+- Lookup: collect exact datasetRef (direct search) or key (--assist) values from actual search results and join them with a comma into one positional argument after lookup. The CLI trims surrounding whitespace, removes empty entries and deduplicates; the resulting list must contain 1..200 keys. Keep each opaque key unchanged: do not decode, rebuild, case-normalize or apply source-coordinate formatting to it. Never pass id or activityUuid.
 - Sources: format each coordinate as code or code:version, then join coordinates with | into one --sources value. Use canonical source codes and actual advertised version strings; the colon separates source from version, never from model. The parser also accepts comma or semicolon separators and known case-insensitive source aliases, trims coordinate/version whitespace, and normalizes sources to canonical codes joined by |. Prefer the canonical pipe form. An empty version after a colon or more than one colon is invalid.
 - Model: pass --model and one of cut_off, consequential, apos or en15804 as two separate argv elements. One model selector applies to the search; do not append a model to a coordinate or invent per-source model flags. If sources need different model choices, use separate searches and keep their provenance distinct.
 - Flags: each flag and its value are separate argv elements. --json and --full are standalone flags. Omit optional selectors when no restriction is intended; do not fill them with placeholders or empty source coordinates.
@@ -32,11 +32,10 @@ For lookup, the construction is argv = ["lookup", returnedKeys.join(","), "--jso
 | Command/input | Meaning and limits |
 | --- | --- |
 | search '<query>' | Required positional natural-language requirement; not --query. Preserve function, treatment, grade, time/region constraints, preferences and unknowns. |
-| lookup '<key1,key2>' | 1..200 exact returned keys, comma-separated and deduplicated by CLI. Never construct or decode keys. Dataset results carry key; declaration results carry epd_key. |
+| lookup '<key1,key2>' | 1..200 exact returned keys, comma-separated and deduplicated by CLI. Never construct or decode keys. Direct search returns datasetRef (never pass id or activityUuid); --assist returns key. |
 | --kind datasets / epd | Domain selector, not a way to expand compiled scope. Keep the same domain for lookup. |
 | --json | Machine-readable command output; login progress still goes to stderr. Search/lookup already emit JSON envelopes. |
 | --full | All rows/details of this received response. Does not fetch all database records or automatically follow cursors. |
-| usage --json | Default balance of 10000 credits; queries do not consume credits during the promotional period. |
 | info --json | Actual program/version and fixed source/publisher declaration. |
 | doctor | Live device identity and delegation; same as whoami --json. |
 | login --json | One blocking device authorization process; see preparation.md for background ownership and continuation. |
@@ -86,5 +85,12 @@ lci, lcia, methods and trace require this product's login; QUERYING_LCA_DATASETS
 | trace '<key>' [--direction up|down] | One layer of supply structure: up = suppliers (default), down = consumers; at most three neighbours ordered by absolute amount (not by contribution). Each node: name, location, source, flow, datasetRef (null for background nodes; use it with lookup for details and webUrl) and value. value is null unless the account is allowed exchange amounts; restricted roots return no nodes. Call again on a node's datasetRef to go one layer further; keep depth small. Sources without trace data return empty nodes. |
 
 Read methods before choosing --method; do not guess methodIds. Avoid unbounded loops: one --all inventory is about ten pages for a large ecoinvent process, and the gateway rate-limits by address (the CLI backs off on 429).
+
+## Agent rules
+
+- `lookup` / `lci` / `lcia` / `trace` require `search`'s `datasetRef` (direct mode) or `key` (`--assist`); bare UUIDs (`id`/`activityUuid`) are rejected.
+- Total GWP100 defaults to `lookup`'s `headlineGwp` (IPCC 2021 GWP100); never present `EF v3.0 climate change: fossil` as total GWP100.
+- `methods --json` returns `.data.data[]` rows with `methodId`.
+- Use batch `lcia '<k1,k2,...>' --method ...` / `lcia '<key>' --limit 50` and avoid unnecessary full `lci` dumps or cross-province loops unless explicitly requested.
 
 

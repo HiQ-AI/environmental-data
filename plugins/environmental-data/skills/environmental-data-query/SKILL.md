@@ -7,11 +7,19 @@ description: "Query Environmental Data environmental data: clarify requirements,
 
 Use `environmental-data` for background datasets. Keep source, version, model, unit, geography and access decision with each result. Use exact returned keys for lookup; a search match does not establish suitability or numerical access.
 
-Use `search` to find datasets, `lookup` for details, `lci` for inventories, `methods` for available indicators, `lcia` for impacts and `trace` for the first supply layer. Queries cost no credits during the promotion; check the balance with `environmental-data usage --json`.
+Use `search` to find datasets, `lookup` for details, `lci` for inventories, `methods` for available indicators, `lcia` for impacts and `trace` for the first supply layer.
 
 Use the CLI, not raw HTTP or website factors. Do not switch sources or accounts to bypass restrictions.
 Never fill missing or restricted values with literature or proxies. Do not certify results, edit models, purchase access or notify users.
 Deliver a readable candidate table, a match conclusion, the original result links and remaining unknowns.
+
+## Key rules
+
+- Pass `search`'s `datasetRef` (direct mode) or `key` (`--assist`) to `lookup` / `lci` / `lcia` / `trace`; bare UUIDs (`id`/`activityUuid`) are rejected.
+- Default total GWP100 to `lookup`'s `headlineGwp` (IPCC 2021 GWP100); never present `EF v3.0 climate change: fossil` as total GWP100.
+- `methods --json` returns `.data.data[]` rows with `methodId`.
+- Prefer batch `lcia '<k1,k2,...>' --method ...` / `lcia '<key>' --limit 50`; avoid unnecessary full `lci` dumps or cross-province loops unless explicitly requested.
+
 
 - [Installation and login](references/preparation.md): check the pinned command and resolve authentication before a protected query.
 - [Requirements](references/professional-query.md): identify hard constraints and missing evidence.
