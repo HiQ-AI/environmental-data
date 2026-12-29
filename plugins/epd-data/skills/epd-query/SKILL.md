@@ -13,6 +13,7 @@ Use the CLI, not raw HTTP or website factors. Do not switch sources or accounts 
 Never fill missing or restricted values with literature or proxies. Do not certify results, edit models, purchase access or notify users.
 Deliver a readable candidate table, a match conclusion, the original result links and remaining unknowns.
 
+
 - [Installation and login](references/preparation.md): check the pinned command and resolve authentication before a protected query.
 - [Requirements](references/professional-query.md): identify hard constraints and missing evidence.
 - [Command parameters](references/cli.md): choose publishers and construct arguments.
