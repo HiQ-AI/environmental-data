@@ -13,6 +13,13 @@ Use the CLI, not raw HTTP or website factors. Do not switch sources or accounts 
 Never fill missing or restricted values with literature or proxies. Do not certify results, edit models, purchase access or notify users.
 Deliver a readable candidate table, a match conclusion, the original result links and remaining unknowns.
 
+## Deliverable hygiene
+
+- Keep scratch scripts and intermediate JSON in the current working directory (never `/tmp`).
+- Properly quote CSV fields containing commas or quotes using a CSV writer.
+- Include exact clickable source URLs in tables and summaries.
+- Flag missing `declared_unit` or suspicious `1900-01-01` `pub_date` explicitly rather than treating them as verified, and separate accessories from primary products instead of mixing them.
+
 - [Installation and login](references/preparation.md): check the pinned command and resolve authentication before a protected query.
 - [Requirements](references/professional-query.md): identify hard constraints and missing evidence.
 - [Command parameters](references/cli.md): choose publishers and construct arguments.
